@@ -65,7 +65,7 @@
 
 ### Passo 2: Baixe o FarmClear
 1. Vá para a página de **[Releases](../../releases)** deste repositório.
-2. Baixe o arquivo **`FarmClear 0.4.1.zip`** da versão mais recente.
+2. Baixe o arquivo **`FarmClear-0.4.1.zip`** da versão mais recente.
 
 > Se não houver nenhum arquivo `.zip` nas Releases, o mod ainda não foi publicado em formato pronto. Nesse caso veja [Como compilar](#-como-compilar-para-desenvolvedores).
 
@@ -178,6 +178,6 @@ Documentação antiga em texto: [README-PT-BR.md](README-PT-BR.md).
 ## English summary
 **FarmClear** is a SMAPI mod for Stardew Valley (PC, 1.6+, original game only). It is a fan-made mod: it contains no pirated content and does not support piracy. Stardew Valley is created by Eric Barone (ConcernedApe). Great game, go buy it! Press **F8** to open an in-game panel, pick a radius (5/8/15), tick which categories to remove (trees, stones, weeds, twigs, grass), press **Analyze**, then **Clear selected area**.
 
-**Install:** 1) Install [SMAPI](https://smapi.io) 4.5.2+. 2) Download `FarmClear 0.4.1.zip` from [Releases](../../releases). 3) Extract the `FarmClear` folder into `Stardew Valley/Mods`. 4) Launch the game via SMAPI and press F8.
+**Install:** 1) Install [SMAPI](https://smapi.io) 4.5.2+. 2) Download `FarmClear-0.4.1.zip` from [Releases](../../releases). 3) Extract the `FarmClear` folder into `Stardew Valley/Mods`. 4) Launch the game via SMAPI and press F8.
 
 Requires an axe (trees, weeds, twigs) and pickaxe (stones) in your inventory. Fruit trees, tilled soil, placed objects, floors and giant resource clumps are never touched. Back up your save before large clears.
