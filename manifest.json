@@ -1,0 +1,9 @@
+{
+  "Name": "FarmClear",
+  "Author": "celiorobertomello05",
+  "Version": "0.4.1",
+  "Description": "Limpa a fazenda por area com interface visual. Selecione categorias (arvores, grama, pedras, ervas, galhos). Tecla padrao: F8.",
+  "UniqueID": "celiorobertomello05.FarmClear",
+  "EntryDll": "FarmClear.dll",
+  "MinimumApiVersion": "4.5.2"
+}
