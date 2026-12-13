@@ -1,4 +1,4 @@
-FarmClear 0.4.1
+FarmClear 1.1.2
 ===============
 
 Limpa a fazenda por area com interface visual integrada ao Stardew Valley.

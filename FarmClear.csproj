@@ -9,6 +9,6 @@
     <RootNamespace>FarmClear</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.2.1" />
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.3.0" />
   </ItemGroup>
 </Project>

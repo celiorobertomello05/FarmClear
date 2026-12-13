@@ -4,7 +4,7 @@
 >
 > *English: a SMAPI mod that clears debris, trees, stones, weeds and grass from your farm by area, using an in-game UI. See [English summary](#english-summary).*
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.4.1-green) ![SMAPI](https://img.shields.io/badge/SMAPI-4.5.2%2B-blue) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-lightgrey)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.2-green) ![SMAPI](https://img.shields.io/badge/SMAPI-4.5.2%2B-blue) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-lightgrey)
 
 > ## ⚠️ Aviso importante: apenas um mod, nada pirateado
 > O **FarmClear é somente um mod (modificação) gratuito** feito por fã. Ele **não contém, não distribui e não oferece nenhum recurso pirateado**: nenhum arquivo, imagem, som ou código do jogo original.
@@ -36,12 +36,17 @@
 ---
 
 ## ✨ O que ele faz
-- Abre um painel dentro do jogo (tecla **F8**).
-- Você escolhe o **raio** da limpeza: 5, 8 ou 15 tiles ao redor do personagem.
-- Você marca **só o que quer remover**: árvores, pedras, ervas daninhas, galhos e/ou grama.
-- Botão **Analisar** mostra quantos itens existem na área *antes* de apagar qualquer coisa.
-- Botão **Limpar área selecionada** executa a limpeza.
-- Os drops (madeira, pedra, etc.) caem normalmente, porque o mod usa as suas ferramentas.
+Painel dentro do jogo (tecla **F8**, botões **A-** e **A+** mudam o tamanho) com abas:
+
+- **Fazenda**: remove árvores, pedras, ervas, galhos e grama de um raio ao redor do personagem; ara a terra livre (e dá argila); faz as plantações crescerem, colhe (inclui frutas das árvores frutíferas) e rega. Botão **Analisar** mostra o que existe antes de apagar.
+- **Área**: controle fino do tamanho e da posição da área.
+- **Repor**: recoloca pedras, grama, árvores, ervas e galhos em tiles livres.
+- **Tempo**: parar o relógio, mudar hora e data.
+- **Jogador**: energia infinita, invencibilidade, velocidade (1 a 10) e dinheiro.
+- **Pesca**: captura instantânea e escolha do peixe.
+- **Teleporte**.
+
+**Drops completos:** o mod remove direto, sem ferramenta, e entrega no inventário tudo o que o jogo daria: árvore adulta = madeira (tronco + toco), seiva, a semente do tipo (bolota, semente de bordo, pinha, coco...), madeira de lei no mogno e musgo; tapper preso na árvore volta com o produto dentro; pedra = pedra + bônus (carvão, cobre, ferro, geodo), nós de minério e gema dão o minério ou a gema; ervas dão fibra e sementes mistas. Com "coletar drops" desligado, os itens caem no chão.
 
 ## 🧰 O que você precisa
 
@@ -49,9 +54,7 @@
 |---|---|
 | **Stardew Valley** | Versão 1.6 ou superior (testado na 1.6.15), **original**, no **PC** (Steam, GOG, Xbox PC) |
 | **SMAPI** | Versão 4.5.2 ou superior, [download em smapi.io](https://smapi.io) |
-| **Machado** | No inventário (para árvores, ervas e galhos) |
-| **Picareta** | No inventário (para pedras) |
-| Grama | Não precisa de ferramenta |
+| Ferramentas | Não precisa: o mod remove direto |
 
 > ⚠️ **Não funciona em celular/console** (Android, iOS, Switch, PlayStation) por depender do SMAPI no PC.
 
@@ -65,7 +68,7 @@
 
 ### Passo 2: Baixe o FarmClear
 1. Vá para a página de **[Releases](../../releases)** deste repositório.
-2. Baixe o arquivo **`FarmClear-0.4.1.zip`** da versão mais recente.
+2. Baixe o arquivo **`FarmClear-1.1.2.zip`** da versão mais recente.
 
 > Se não houver nenhum arquivo `.zip` nas Releases, o mod ainda não foi publicado em formato pronto. Nesse caso veja [Como compilar](#-como-compilar-para-desenvolvedores).
 
@@ -163,6 +166,9 @@ dotnet build -c Release
 O pacote `Pathoschild.Stardew.ModBuildConfig` detecta o jogo automaticamente e copia o mod para `Mods/FarmClear`. Para um caminho personalizado, defina `<GamePath>` no `.csproj`. O zip pronto para distribuição é gerado em `bin/Release/net6.0/`.
 
 ## 📜 Histórico de versões
+- **1.1.2**: Revisão dos drops: árvore dá madeira, seiva, semente do tipo, madeira de lei e musgo, toco só madeira, tapper devolvido; nós de minério dão minério/gema; "coletar drops" desligado deixa cair no chão; colher inclui frutas de árvores frutíferas; contagem de rebrote corrigida.
+- **1.1.1**: Parar o tempo congela a Caçada de Ovos; velocidade reaplicada em festivais.
+- **1.0 a 1.1.0**: Abas Fazenda, Área, Repor, Tempo, Jogador, Pesca e Teleporte; arar com argila; crescer, colher e regar; bônus das pedras; botões A-/A+.
 - **0.4.1**: Grama como categoria, checkboxes por categoria, layout reorganizado.
 - **0.4.0**: Interface visual integrada ao jogo (F8), overlay no mapa, análise visual.
 - **0.3.3**: Correção experimental: usa as ferramentas reais do jogador.
@@ -178,6 +184,6 @@ Documentação antiga em texto: [README-PT-BR.md](README-PT-BR.md).
 ## English summary
 **FarmClear** is a SMAPI mod for Stardew Valley (PC, 1.6+, original game only). It is a fan-made mod: it contains no pirated content and does not support piracy. Stardew Valley is created by Eric Barone (ConcernedApe). Great game, go buy it! Press **F8** to open an in-game panel, pick a radius (5/8/15), tick which categories to remove (trees, stones, weeds, twigs, grass), press **Analyze**, then **Clear selected area**.
 
-**Install:** 1) Install [SMAPI](https://smapi.io) 4.5.2+. 2) Download `FarmClear-0.4.1.zip` from [Releases](../../releases). 3) Extract the `FarmClear` folder into `Stardew Valley/Mods`. 4) Launch the game via SMAPI and press F8.
+**Install:** 1) Install [SMAPI](https://smapi.io) 4.5.2+. 2) Download `FarmClear-1.1.2.zip` from [Releases](../../releases). 3) Extract the `FarmClear` folder into `Stardew Valley/Mods`. 4) Launch the game via SMAPI and press F8.
 
 Requires an axe (trees, weeds, twigs) and pickaxe (stones) in your inventory. Fruit trees, tilled soil, placed objects, floors and giant resource clumps are never touched. Back up your save before large clears.
