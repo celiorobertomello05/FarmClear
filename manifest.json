@@ -1,7 +1,7 @@
 {
   "Name": "FarmClear",
   "Author": "FarmClear local project",
-  "Version": "1.1.2",
+  "Version": "1.2.0",
   "Description": "Limpa a fazenda por area com interface visual. Ara terra livre, remove arvores, grama, pedras, ervas e galhos. Colhe plantacoes prontas, rega solo seco, coleta drops direto no inventario e suporta energia infinita. Controla tempo: para o relogio, ajusta hora e data. Cresce plantacoes na hora. Invencibilidade, velocidade e ajudas de pesca. Aba de area (controle fino) e aba para repor pedras, grama, arvores, ervas e galhos. Dashboard por abas com tamanho ajustavel, dinheiro e total arrecadado, e teleporte. Tecla padrao: F8.",
   "UniqueID": "Local.FarmClear",
   "EntryDll": "FarmClear.dll",

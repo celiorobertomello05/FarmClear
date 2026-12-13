@@ -23,4 +23,14 @@ internal sealed class ModConfig
     /// Vale com "Coletar drops" marcado.
     /// </summary>
     public int StoneBonusChancePercent { get; set; } = 50;
+
+    /// <summary>
+    /// Como os drops sorteados (semente de arvore, sementes mistas, bonus de pedra, argila) funcionam:
+    /// 0 = chance do jogo; 1 = chance do jogo multiplicada por DropBoostMultiplier; 2 = sempre dropa.
+    /// Tambem muda pelo botao "Drops" do painel (aba Fazenda).
+    /// </summary>
+    public int DropMode { get; set; } = 0;
+
+    /// <summary>Multiplicador das chances no modo 1 (2 = dobro; o resultado nunca passa de 100%).</summary>
+    public int DropBoostMultiplier { get; set; } = 2;
 }

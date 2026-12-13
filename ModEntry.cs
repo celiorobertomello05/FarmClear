@@ -47,6 +47,8 @@ internal sealed class ModEntry : Mod
         _clearOptions.ClayChancePercent = Math.Clamp(_config.ClayChancePercent, 0, 100);
         _clearOptions.UiScalePercent    = _config.UiScalePercent <= 0 ? 0 : Math.Clamp(_config.UiScalePercent, 60, 250);
         _clearOptions.StoneBonusChancePercent = Math.Clamp(_config.StoneBonusChancePercent, 0, 100);
+        _clearOptions.DropMode                = Math.Clamp(_config.DropMode, 0, 2);
+        _clearOptions.DropBoostMultiplier     = Math.Clamp(_config.DropBoostMultiplier, 1, 20);
 
         helper.Events.Input.ButtonsChanged     += OnButtonsChanged;
         helper.Events.Display.RenderedWorld     += OnRenderedWorld;
@@ -59,7 +61,7 @@ internal sealed class ModEntry : Mod
 
         helper.ConsoleCommands.Add(
             "farmclear",
-            "FarmClear 1.1.2 — abra a interface com F8 (ou a tecla configurada).\n" +
+            "FarmClear 1.2.0 — abra a interface com F8 (ou a tecla configurada).\n" +
             "Comandos: nearby <raio> | preview <x> <y> <l> <h> | scan | clear confirm | cancel | ui | freeze | time <HHMM> | date <dia> <estacao 1-4> <ano>",
             OnCommand);
     }
@@ -582,7 +584,7 @@ internal sealed class ModEntry : Mod
 
     private void ShowHelp()
     {
-        Monitor.Log("FarmClear 1.1.2 — tecla para abrir interface: F8 (configuravel em config.json)", LogLevel.Info);
+        Monitor.Log("FarmClear 1.2.0 — tecla para abrir interface: F8 (configuravel em config.json)", LogLevel.Info);
         Monitor.Log("Comandos:", LogLevel.Info);
         Monitor.Log("  farmclear ui                        — abre/fecha a interface visual", LogLevel.Info);
         Monitor.Log("  farmclear nearby <raio>             — define area em torno do jogador (raio 2-20)", LogLevel.Info);
@@ -685,7 +687,7 @@ internal sealed class ModEntry : Mod
         _pixel = new Texture2D(Game1.graphics.GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
 
-        Monitor.Log("FarmClear 1.1.2 pronto. Pressione F8 (ou a tecla configurada) para abrir a interface.", LogLevel.Info);
+        Monitor.Log("FarmClear 1.2.0 pronto. Pressione F8 (ou a tecla configurada) para abrir a interface.", LogLevel.Info);
     }
 
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)

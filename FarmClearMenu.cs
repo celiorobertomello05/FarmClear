@@ -284,7 +284,7 @@ internal sealed class FarmClearMenu : IClickableMenu
         Add(Tab.Farm, "btn:r15", "Raio 15", Pad + (bw + 8) * 2, RadiusRelY, bw, BtnH);
 
         string[] removeNames  = { "cb:trees", "cb:stones", "cb:weeds", "cb:twigs", "cb:grass" };
-        string[] removeLabels = { "Arvores comuns", "Pedras", "Ervas daninhas", "Galhos", "Grama" };
+        string[] removeLabels = { "Arvores (e troncos)", "Pedras (e pedregulhos)", "Ervas daninhas", "Galhos", "Grama" };
         for (int i = 0; i < removeNames.Length; i++)
             Add(Tab.Farm, removeNames[i], removeLabels[i], Pad, ColFirstRelY + i * CbH, ColW, CbH);
 
@@ -294,6 +294,7 @@ internal sealed class FarmClearMenu : IClickableMenu
         Add(Tab.Farm, "cb:harvest", "Colher plantacao pronta",     RightColX, ColFirstRelY + CbH * 3, ColW, CbH);
         Add(Tab.Farm, "cb:water",   "Regar plantacao",             RightColX, ColFirstRelY + CbH * 4, ColW, CbH);
         Add(Tab.Farm, "cb:collect", "Coletar drops no inventario", Pad,       ColFirstRelY + CbH * 5, ColW, CbH);
+        Add(Tab.Farm, "cb:dropmode", "Drops: chance do jogo",       RightColX, ColFirstRelY + CbH * 5, ColW, CbH);
 
         int fw = (PanelW - Pad * 2 - 16) / 3;
         int fy = PanelH - 72;
@@ -668,6 +669,7 @@ internal sealed class FarmClearMenu : IClickableMenu
             case "cb:harvest": _options.HarvestCrops   = !_options.HarvestCrops;   break;
             case "cb:water":   _options.WaterCrops     = !_options.WaterCrops;     break;
             case "cb:collect": _options.CollectDrops   = !_options.CollectDrops;   break;
+            case "cb:dropmode": _options.DropMode = (_options.DropMode + 1) % 3;   break;
 
             case "cb:energy":
                 _options.InfiniteEnergy = !_options.InfiniteEnergy;
@@ -729,6 +731,13 @@ internal sealed class FarmClearMenu : IClickableMenu
     // Estado dos widgets
     // -----------------------------------------------------------------------
 
+    private string DropModeLabel() => _options.DropMode switch
+    {
+        1 => $"Drops: chance x{_options.DropBoostMultiplier}",
+        2 => "Drops: sempre dropa",
+        _ => "Drops: chance do jogo"
+    };
+
     private bool GetOption(string name) => name switch
     {
         "cb:trees"   => _options.RemoveTrees,
@@ -740,6 +749,7 @@ internal sealed class FarmClearMenu : IClickableMenu
         "cb:harvest" => _options.HarvestCrops,
         "cb:water"   => _options.WaterCrops,
         "cb:collect" => _options.CollectDrops,
+        "cb:dropmode" => _options.DropMode != 0,
         "cb:energy"  => _options.InfiniteEnergy,
         "cb:clay"    => _options.ClayOnTill,
         "cb:grow"    => _options.GrowCrops,
@@ -808,7 +818,7 @@ internal sealed class FarmClearMenu : IClickableMenu
 
         int py = yPositionOnScreen;
 
-        DrawCentered(b, "FarmClear 1.1.2", py + TitleRelY, Game1.dialogueFont, new Color(101, 55, 0));
+        DrawCentered(b, "FarmClear 1.2.0", py + TitleRelY, Game1.dialogueFont, new Color(101, 55, 0));
 
         // Botoes de tamanho e porcentagem atual
         foreach (var g in _global) DrawBtn(b, g);
@@ -834,7 +844,7 @@ internal sealed class FarmClearMenu : IClickableMenu
         foreach (var c in _widgets[_tab])
         {
             if (c.name.StartsWith("cb:"))
-                DrawCheckboxRow(b, c.bounds, c.label, GetOption(c.name), GetCount(c.name), GetCheckColor(c.name));
+                DrawCheckboxRow(b, c.bounds, c.name == "cb:dropmode" ? DropModeLabel() : c.label, GetOption(c.name), GetCount(c.name), GetCheckColor(c.name));
             else if (c.name == "btn:clear")
             {
                 if (_canClear) DrawBtn(b, c, highlight: true);

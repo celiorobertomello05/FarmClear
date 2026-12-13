@@ -73,6 +73,12 @@ internal sealed class ClearOptions
     /// <summary>Bônus de velocidade, de 1 a 10.</summary>
     public int SpeedBonus { get; set; } = 3;
 
+    /// <summary>0 = chance do jogo, 1 = chance x multiplicador, 2 = sempre dropa.</summary>
+    public int DropMode { get; set; } = 0;
+
+    /// <summary>Multiplicador das chances no DropMode 1 (1-20).</summary>
+    public int DropBoostMultiplier { get; set; } = 2;
+
     // ── Bônus das pedras ─────────────────────────────────────────────────────
     /// <summary>Chance (0-100) de bônus por pedra removida (carvão, cobre, ferro ou geodo). Vem do config.json.</summary>
     public int StoneBonusChancePercent { get; set; } = 50;

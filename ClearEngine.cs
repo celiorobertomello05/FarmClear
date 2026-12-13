@@ -147,6 +147,16 @@ internal static class ClearEngine
             }
         }
 
+        // Troncos, tocos e pedregulhos grandes (ocupam 2x2 tiles)
+        foreach (var clump in location.resourceClumps)
+        {
+            if (!Contains(area, clump.Tile)) continue;
+
+            int id = clump.parentSheetIndex.Value;
+            if (id == ClumpStump || id == ClumpLog)            normalTrees++;
+            else if (id == ClumpBoulder || id == ClumpMeteor)  stones++;
+        }
+
         foreach (var pair in location.objects.Pairs)
         {
             if (!Contains(area, pair.Key)) continue;
@@ -189,6 +199,8 @@ internal static class ClearEngine
         int cropsGrown     = 0;
 
         _collect = opts.CollectDrops;
+        _dropMode = opts.DropMode;
+        _dropMult = Math.Clamp(opts.DropBoostMultiplier, 1, 20);
 
         // ── Árvores comuns ──────────────────────────────────────────────────
         //
@@ -213,6 +225,10 @@ internal static class ClearEngine
                 GiveTreeDrops(tree, location, tile);
             }
         }
+
+        // ── Tocos e troncos grandes (junto com "árvores"); pedregulhos (junto com "pedras") ──
+        if (opts.RemoveTrees)  treesRemoved   += RemoveClumps(location, area, true);
+        if (opts.RemoveStones) objectsRemoved += RemoveClumps(location, area, false);
 
         // ── Grama ─────────────────────────────────────────────────────────
         if (opts.RemoveGrass)
@@ -318,7 +334,7 @@ internal static class ClearEngine
             {
                 int chance = Math.Clamp(opts.ClayChancePercent, 0, 100);
                 for (int i = 0; i < tilesTilled; i++)
-                    if (Game1.random.Next(100) < chance)
+                    if (Roll(chance / 100.0))
                         clayGiven++;
 
                 GiveItem(ItemClay, clayGiven, location, Game1.player.Tile);
@@ -351,6 +367,18 @@ internal static class ClearEngine
 
     /// <summary>true = drops vão para o inventário; false = caem no chão do tile.</summary>
     private static bool _collect = true;
+    private static int  _dropMode = 0;
+    private static int  _dropMult = 2;
+
+    /// <summary>
+    /// Sorteio dos drops: modo 0 = chance do jogo; 1 = chance x multiplicador (máx. 100%); 2 = sempre.
+    /// </summary>
+    private static bool Roll(double baseChance)
+    {
+        if (_dropMode == 2) return true;
+        double chance = _dropMode == 1 ? Math.Min(1.0, baseChance * _dropMult) : baseChance;
+        return Game1.random.NextDouble() < chance;
+    }
 
     /// <summary>
     /// Drops de árvore, como se ela fosse derrubada e o toco também:
@@ -366,12 +394,14 @@ internal static class ClearEngine
         // Semente do tipo: vem dos dados do jogo (funciona com mogno, palmeira, cogumelo, mods...).
         string? seedId = null;
         bool hardwood  = false;
+        double seedChance = 0.75; // padrão do jogo; sobrescrito pelos dados da árvore
         try
         {
             var data = tree.GetData();
             if (data != null)
             {
                 seedId   = data.SeedItemId;
+                seedChance = data.SeedOnChopChance;
                 hardwood = data.DropHardwoodOnLumberChop;
             }
         }
@@ -400,14 +430,45 @@ internal static class ClearEngine
             GiveItem(ItemWood, 17, location, tile);
             GiveItem(ItemSap,   1, location, tile);
             if (hardwood)         GiveItem(ItemHardwood, 2, location, tile);
-            if (seedId is not null) GiveItem(seedId, 1, location, tile);
+            if (seedId is not null && Roll(seedChance)) GiveItem(seedId, 1, location, tile);
         }
         else
         {
             // Muda: devolve a semente (ou um pouco de madeira se o tipo não tem semente).
-            if (seedId is not null) GiveItem(seedId, 1, location, tile);
+            if (seedId is not null) { if (Roll(seedChance)) GiveItem(seedId, 1, location, tile); }
             else                    GiveItem(ItemWood, stage >= 3 ? 4 : 2, location, tile);
         }
+    }
+
+    private const int ClumpStump = 600, ClumpLog = 602, ClumpBoulder = 672, ClumpMeteor = 622;
+
+    /// <summary>
+    /// Remove tocos e troncos grandes (wood = true) ou pedregulhos e meteoritos (wood = false)
+    /// da área e entrega o que o jogo daria: tronco 8 madeira de lei, toco grande 2,
+    /// pedregulho 15 pedras, meteorito 6 minérios de irídio.
+    /// </summary>
+    private static int RemoveClumps(GameLocation location, Rectangle area, bool wood)
+    {
+        var found = location.resourceClumps
+            .Where(c => Contains(area, c.Tile) && (wood
+                ? c.parentSheetIndex.Value is ClumpStump or ClumpLog
+                : c.parentSheetIndex.Value is ClumpBoulder or ClumpMeteor))
+            .ToList();
+
+        foreach (var clump in found)
+        {
+            location.resourceClumps.Remove(clump);
+            Vector2 tile = clump.Tile;
+
+            switch (clump.parentSheetIndex.Value)
+            {
+                case ClumpStump:   GiveItem(ItemHardwood, 2,  location, tile); break;
+                case ClumpLog:     GiveItem(ItemHardwood, 8,  location, tile); break;
+                case ClumpBoulder: GiveItem(ItemStone,    15, location, tile); break;
+                case ClumpMeteor:  GiveItem("(O)386",     6,  location, tile); break;
+            }
+        }
+        return found.Count;
     }
 
     /// <summary>
@@ -481,7 +542,7 @@ internal static class ClearEngine
             GiveItem(ItemFiber, 1, location, tile);
 
             // 25% de chance de sementes mistas — igual ao comportamento do jogo base
-            if (Game1.random.NextDouble() < 0.25)
+            if (Roll(0.25))
                 GiveItem(ItemMixedSeeds, 1, location, tile);
         }
         else if (obj.ItemId == "294" || obj.ItemId == "295")
@@ -502,7 +563,7 @@ internal static class ClearEngine
             // Pedra comum → pedra, mais um bônus sorteado (carvão, cobre, ferro ou geodo)
             GiveItem(ItemStone, 1, location, tile);
 
-            if (Game1.random.Next(100) < Math.Clamp(opts.StoneBonusChancePercent, 0, 100))
+            if (Roll(Math.Clamp(opts.StoneBonusChancePercent, 0, 100) / 100.0))
             {
                 int roll = Game1.random.Next(StoneBonusLoot.Sum(l => l.Weight));
                 foreach (var loot in StoneBonusLoot)
